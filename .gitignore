@@ -141,6 +141,7 @@ stamp-h[1-9]
 /tests/lnk_test_data_block
 /tests/lnk_test_data_string
 /tests/lnk_test_distributed_link_tracker_properties
+/tests/lnk_test_environment_variables
 /tests/lnk_test_error
 /tests/lnk_test_file
 /tests/lnk_test_file_header

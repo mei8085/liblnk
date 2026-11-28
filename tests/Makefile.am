@@ -40,6 +40,7 @@ check_PROGRAMS = \
 	lnk_test_data_block \
 	lnk_test_data_string \
 	lnk_test_distributed_link_tracker_properties \
+	lnk_test_environment_variables \
 	lnk_test_error \
 	lnk_test_file \
 	lnk_test_file_header \
@@ -110,6 +111,27 @@ lnk_test_distributed_link_tracker_properties_SOURCES = \
 lnk_test_distributed_link_tracker_properties_LDADD = \
 	../liblnk/liblnk.la \
 	@LIBCERROR_LIBADD@
+
+lnk_test_environment_variables_SOURCES = \
+	lnk_test_environment_variables.c \
+	lnk_test_libcerror.h \
+	lnk_test_liblnk.h \
+	lnk_test_macros.h \
+	lnk_test_unused.h
+
+lnk_test_environment_variables_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../liblnk/liblnk.la \
+	@LIBCTHREADS_LIBADD@ \
+	@LIBCERROR_LIBADD@ \
+	@PTHREAD_LIBADD@
 
 lnk_test_error_SOURCES = \
 	lnk_test_error.c \
@@ -397,6 +419,12 @@ test_tools: \
 
 EXTRA_DIST = \
 	$(check_SCRIPTS) \
+	data/environment_variables/ansi_only_strings.lnk \
+	data/environment_variables/consistent_strings.lnk \
+	data/environment_variables/divergent_strings.lnk \
+	data/environment_variables/icon_string_data.lnk \
+	data/environment_variables/unterminated_strings.lnk \
+	generate_environment_variables_fixtures.py \
 	generate_test_inputs.sh \
 	package.m4 \
 	test_library.at \

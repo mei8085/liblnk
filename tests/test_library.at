@@ -35,6 +35,16 @@ RUN_TEST_BINARIES(
   [SKIP_LIBRARY_TESTS],
   [data_block data_string distributed_link_tracker_properties error file_header io_handle known_folder_location link_target_identifier location_information notify special_folder_location])
 
+AT_SETUP([lnk_test_environment_variables with local fixtures])
+
+AT_SKIP_IF(
+  [test -n "${SKIP_LIBRARY_TESTS}"])
+
+AT_CHECK(
+  [ath_fn_run_test_binary lnk_test_environment_variables "$abs_srcdir/data/environment_variables"])
+
+AT_CLEANUP
+
 RUN_TEST_BINARIES_WITH_INPUT(
   [SKIP_LIBRARY_TESTS],
   [file support],
